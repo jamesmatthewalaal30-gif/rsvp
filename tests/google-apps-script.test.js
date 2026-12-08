@@ -446,10 +446,11 @@ test('RSVP submissions are not limited by a seat count', () => {
   }).ok, true);
 });
 
-test('the deadline includes 11:59 PM Philippine time on November 30, 2026', () => {
+test('RSVP remains open without a configured deadline', () => {
   const service = createService();
   assert.equal(service.isRsvpOpen(new Date('2026-11-30T23:59:59.999+08:00')), true);
-  assert.equal(service.isRsvpOpen(new Date('2026-12-01T00:00:00.000+08:00')), false);
+  assert.equal(service.isRsvpOpen(new Date('2026-12-01T00:00:00.000+08:00')), true);
+  assert.equal(service.isRsvpOpen(new Date('2027-01-01T00:00:00.000+08:00')), true);
 });
 
 test('invitation codes can be reused across multiple invitation IDs', () => {

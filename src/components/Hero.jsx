@@ -63,7 +63,7 @@ export default function Hero({ isRevealed = false }) {
             Confirm Your Attendance <ArrowDown size={14} />
           </a>
         </motion.div>
-        <motion.p variants={itemVariants} className="mt-6 text-sm font-medium text-[#570b19]">Kindly RSVP by November 30, 2026.</motion.p>
+        <motion.p variants={itemVariants} className="mt-6 text-sm font-medium text-[#570b19]">Online RSVP is open.</motion.p>
         <motion.div variants={itemVariants}>
           <p className="mt-7 text-[10px] font-semibold uppercase tracking-[.24em] text-[#73752d]">Counting down to our reception</p>
           <div className="mt-3 flex justify-center gap-2.5 sm:gap-4" aria-label="Countdown to the wedding reception">

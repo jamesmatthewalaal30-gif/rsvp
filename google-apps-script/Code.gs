@@ -3,7 +3,7 @@ const SHEET_HEADERS = {
   INVITED_GUESTS: ['guest_id', 'invitation_id', 'guest_name', 'guest_role', 'rsvp_status'],
   RSVP_RESPONSES: ['response_id', 'invitation_id', 'guest_id', 'guest_name', 'attendance_status', 'contact_number', 'submitted_at'],
 };
-const RSVP_DEADLINE = '2026-11-30T23:59:59.999+08:00';
+const RSVP_DEADLINE = null;
 const COMPANION_MIGRATION_PROPERTY = 'COMPANION_GUEST_MIGRATION_V1';
 
 function setupSheets() {
@@ -310,7 +310,7 @@ function submitRsvp_(payload) {
 }
 
 function isRsvpOpen_(now) {
-  return now.getTime() <= new Date(RSVP_DEADLINE).getTime();
+  return RSVP_DEADLINE === null || now.getTime() <= new Date(RSVP_DEADLINE).getTime();
 }
 
 function adminDashboard_() {

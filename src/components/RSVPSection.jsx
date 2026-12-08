@@ -4,16 +4,16 @@ import GuestSearch from './GuestSearch.jsx';
 import RSVPForm from './RSVPForm.jsx';
 import Confirmation from './Confirmation.jsx';
 
-const RSVP_DEADLINE = new Date('2026-11-30T23:59:59.999+08:00');
+const RSVP_DEADLINE = null;
 
 export default function RSVPSection() {
   const [invitation, setInvitation] = useState(null);
   const [submission, setSubmission] = useState(null);
-  const [rsvpOpen, setRsvpOpen] = useState(() => Date.now() <= RSVP_DEADLINE.getTime());
+  const [rsvpOpen, setRsvpOpen] = useState(() => RSVP_DEADLINE === null || Date.now() <= RSVP_DEADLINE.getTime());
 
   useEffect(() => {
     const timer = window.setInterval(() => {
-      setRsvpOpen(Date.now() <= RSVP_DEADLINE.getTime());
+      setRsvpOpen(RSVP_DEADLINE === null || Date.now() <= RSVP_DEADLINE.getTime());
     }, 30_000);
     return () => window.clearInterval(timer);
   }, []);
@@ -22,9 +22,9 @@ export default function RSVPSection() {
     <section id="rsvp" className="bg-[#f5e8d9] px-4 py-16 sm:py-24">
       <div className="section-shell">
         {submission ? <Confirmation submission={submission} /> : <>
-          <SectionHeading eyebrow="KINDLY RSVP BY NOVEMBER 30, 2026" title="We’ve saved you a seat" />
+          <SectionHeading eyebrow="ONLINE RSVP IS OPEN" title="We’ve saved you a seat" />
           <div className="mx-auto mb-8 -mt-7 max-w-3xl text-center text-sm leading-6 text-[#76665c]">
-            <p className="mt-2">Only invited guests and their registered companions with confirmed RSVPs by the deadline will be accommodated.</p>
+            <p className="mt-2">Invited guests may submit or update their RSVP online. Only invited guests and their registered companions will be accommodated.</p>
           </div>
           {rsvpOpen
             ? invitation
